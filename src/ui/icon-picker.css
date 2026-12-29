@@ -1,0 +1,76 @@
+.icon-pick {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-52);
+  height: var(--ds-size-52);
+  /* 이름 칸의 라벨(22) + 간격(8) 아래에서 시작 */
+  margin-top: calc(var(--ds-font-line-height-body3) + var(--ds-spacing-8));
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  padding: 0;
+  background-color: var(--ds-color-neutral-50);
+}
+
+button.icon-pick {
+  cursor: pointer;
+}
+
+.icon-pick__plus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--book-primary);
+  color: var(--book-primary-on);
+  outline: var(--ds-border-width-1) solid var(--ds-color-bg-base);
+}
+
+.icon-pick__plus > svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--ds-size-48));
+  justify-content: space-between;
+  gap: var(--ds-spacing-16) 0;
+  box-sizing: border-box;
+  height: min(300px, 36dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ds-spacing-12) var(--ds-spacing-20);
+}
+
+.icon-grid__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-48);
+  height: var(--ds-size-48);
+  border: var(--ds-border-width-2) solid transparent;
+  border-radius: var(--ds-radius-full);
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.icon-grid__cell[aria-checked='true'] {
+  border-color: var(--book-primary);
+  background-color: var(--ds-color-neutral-50);
+}
+
+.icon-pick:focus-visible,
+.icon-grid__cell:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: 2px;
+}

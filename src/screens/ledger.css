@@ -1,0 +1,334 @@
+/* 위에 상단 바(52)가 있는 화면은 달 머리(56)보다 4 낮다 */
+.screen-empty--nav {
+  margin-top: calc(var(--book-empty-top) + var(--ds-spacing-4));
+}
+
+.ledger {
+  padding-bottom: var(--ds-spacing-16);
+}
+
+.ledger-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-2);
+}
+
+.ledger-total > span {
+  color: var(--ds-color-neutral-600);
+}
+
+.ledger-total > strong {
+  font-size: var(--ds-font-size-display);
+  line-height: var(--ds-font-line-height-display);
+  letter-spacing: var(--ds-font-letter-spacing-display);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ledger-total[data-over] > strong {
+  color: var(--book-secondary);
+}
+
+/* 높이는 금액에 비례해 나누고(flex-grow), 한 줄은 44 보다 작아지지 않는다 */
+.stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-spacing-4);
+  min-height: 280px;
+  border-radius: var(--ds-radius-16);
+  background-color: var(--ds-color-neutral-50);
+}
+
+.stack:not(:has(.stack__left)) {
+  background-color: transparent;
+}
+
+.stack__left {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: var(--ds-spacing-16);
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  color: var(--ds-color-neutral-600);
+  text-align: center;
+}
+
+.stack__left:empty {
+  padding: 0;
+}
+
+.stack__row {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--ds-spacing-4);
+  min-height: var(--ds-size-44);
+}
+
+.block {
+  container-type: size;
+  flex: var(--grow) 1 0;
+  min-width: 100px;
+  border: 0;
+  border-radius: var(--ds-radius-16);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.block[data-shade='0'] { background-color: var(--book-primary); color: var(--book-primary-on); }
+.block[data-shade='1'] { background-color: var(--ds-color-neutral-700); color: var(--ds-color-common-white); }
+.block[data-shade='2'] { background-color: var(--ds-color-neutral-600); color: var(--ds-color-common-white); }
+.block[data-shade='3'] { background-color: var(--ds-color-neutral-300); color: var(--ds-color-neutral-900); }
+.block[data-shade='4'] { background-color: var(--ds-color-neutral-200); color: var(--ds-color-neutral-900); }
+.block[data-shade='5'] { background-color: var(--ds-color-neutral-100); color: var(--ds-color-neutral-900); }
+
+/* 낮은 블록: 이름 · 금액 · 비율을 한 줄에 */
+.block__in {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--ds-spacing-8);
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 var(--ds-spacing-16);
+}
+
+.block:not([data-alone]) img {
+  display: none;
+}
+
+.block:not([data-alone]) .block__in {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto;
+}
+
+.block__name {
+  overflow: hidden;
+  font-weight: var(--ds-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block__amount {
+  overflow: hidden;
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block__percent {
+  font-size: var(--ds-font-size-title2);
+  line-height: var(--ds-font-line-height-title2);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+/* 좁고 낮으면 금액을 뺀다(누르면 보인다) */
+@container (max-width: 139px) and (max-height: 63px) {
+  .block__amount { display: none; }
+
+  .block:not([data-alone]) .block__in { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* 중간 높이: 이름 아래에 금액, 오른쪽에 비율 */
+@container (min-height: 64px) {
+  .block:not([data-alone]) .block__in,
+  .block__in {
+    grid-template: 'icon name percent' auto 'icon amount percent' auto / auto minmax(0, 1fr) auto;
+    align-content: center;
+    row-gap: 0;
+  }
+
+  .block:not([data-alone]) .block__in { grid-template: 'name percent' auto 'amount percent' auto / minmax(0, 1fr) auto; }
+
+  .block__in img { grid-area: icon; }
+
+  .block__name { grid-area: name; }
+
+  .block__amount { grid-area: amount; }
+
+  .block__percent { grid-area: percent; }
+}
+
+@container (min-height: 64px) and (max-width: 123px) {
+  .block__percent { display: none; }
+}
+
+/* 높은 블록: 위에 아이콘과 이름, 아래에 비율과 금액 */
+@container (min-height: 120px) {
+  .block:not([data-alone]) .block__in,
+  .block__in {
+    grid-template: 'icon name' auto '. .' minmax(0, 1fr) 'percent percent' auto 'amount amount' auto / auto minmax(0, 1fr);
+    padding: var(--ds-spacing-16);
+  }
+
+  .block:not([data-alone]) img { display: block; }
+
+  .block__percent { display: block; }
+}
+
+.block:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: 2px;
+}
+
+/* 한 항목의 내역 */
+.share {
+  display: flex;
+  gap: var(--ds-spacing-2);
+  height: 28px;
+}
+
+.share > span {
+  flex: 1 1 0;
+  border-radius: var(--ds-radius-4);
+}
+
+.share > :first-child {
+  min-width: var(--ds-spacing-4);
+  background-color: var(--book-primary);
+}
+
+.share > :last-child:not(:first-child) {
+  background-color: var(--ds-color-neutral-100);
+}
+
+.records {
+  margin: 0 calc(-1 * var(--ds-spacing-20));
+  padding: 0;
+  list-style: none;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 var(--ds-spacing-20);
+  touch-action: pan-y;
+}
+
+.record__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ds-spacing-16);
+  min-width: 0;
+  min-height: 58px;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.record__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.record__name {
+  overflow: hidden;
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-neutral-800);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record__day {
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  color: var(--ds-color-neutral-600);
+}
+
+.record__amount {
+  flex: none;
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-neutral-800);
+}
+
+/* 옆으로 민 만큼 넓어지며 금액을 밀어낸다 */
+.record__actions {
+  display: flex;
+  flex: none;
+  gap: var(--ds-spacing-8);
+  box-sizing: border-box;
+  width: 0;
+  overflow: hidden;
+  padding-left: var(--ds-spacing-20);
+}
+
+.record:not([data-dragging]) .record__actions {
+  transition: width var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
+}
+
+.record__actions[inert] {
+  padding-left: 0;
+}
+
+.record[data-dragging] .record__actions {
+  padding-left: var(--ds-spacing-20);
+}
+
+.record__actions > button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-48);
+  height: var(--ds-size-48);
+  border: 0;
+  border-radius: var(--ds-radius-12);
+  padding: 0;
+  background-color: var(--ds-color-neutral-100);
+  cursor: pointer;
+}
+
+.record__actions > button[data-danger] {
+  background-color: var(--ds-color-red-100);
+  color: var(--ds-color-red-800);
+}
+
+.record__actions svg {
+  width: 20px;
+  height: 20px;
+}
+
+.record__main:focus-visible,
+.record__actions > button:focus-visible,
+.pick-field > button:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: -2px;
+}
+
+.fixed-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-16);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+/* 누르면 달력이 열리는 칸. 모양은 입력칸과 같다 */
+.pick-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+
+.pick-field > span {
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-fg-secondary);
+}
+
+.pick-field > button {
+  height: var(--ds-size-52);
+  border: var(--ds-border-width-1) solid var(--ds-color-line-default);
+  border-radius: var(--ds-radius-12);
+  padding: 0 var(--ds-spacing-16);
+  background-color: var(--ds-color-bg-base);
+  font-size: var(--ds-font-size-body1);
+  text-align: left;
+  cursor: pointer;
+}

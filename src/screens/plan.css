@@ -1,0 +1,122 @@
+.plan {
+  gap: var(--ds-spacing-12);
+}
+
+.plan-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-2);
+  padding-bottom: var(--ds-spacing-4);
+}
+
+.plan-total > span {
+  color: var(--ds-color-neutral-600);
+}
+
+.plan-total > strong,
+.plan-living > strong {
+  font-size: var(--ds-font-size-display);
+  line-height: var(--ds-font-line-height-display);
+  letter-spacing: var(--ds-font-letter-spacing-display);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.plan-incomes {
+  overflow: hidden;
+  border-radius: var(--ds-radius-16);
+  padding: var(--ds-spacing-8) 0;
+  background-color: var(--ds-color-bg-base);
+}
+
+.plan-incomes > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-spacing-16);
+  width: 100%;
+  min-height: var(--ds-size-44);
+  border: 0;
+  padding: 0 var(--ds-spacing-20);
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-incomes strong {
+  flex: none;
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.plan-incomes > .plan-add,
+.plan-add {
+  justify-content: flex-start;
+  gap: var(--ds-spacing-6);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-neutral-600);
+}
+
+.plan-add > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.plan-add--card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ds-size-48);
+  border: 0;
+  border-radius: var(--ds-radius-16);
+  background-color: var(--ds-color-bg-base);
+  cursor: pointer;
+}
+
+.plan-card {
+  min-height: var(--ds-size-60);
+}
+
+.plan-card[data-two] {
+  min-height: 68px;
+}
+
+.plan-living {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-spacing-4);
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  border-radius: var(--ds-radius-24);
+  padding: var(--ds-spacing-20);
+  background-color: var(--book-primary);
+  color: var(--book-primary-on);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-living[data-over] {
+  background-color: var(--book-secondary);
+  color: var(--book-secondary-on);
+  cursor: default;
+}
+
+.plan-living > svg {
+  position: absolute;
+  top: calc(50% - 10px);
+  right: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.plan-add:focus-visible,
+.plan-incomes > button:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: -2px;
+}
+
+.plan-living:focus-visible {
+  outline: var(--ds-border-focus) solid var(--book-primary-on);
+  outline-offset: -6px;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "가계부",
+  "short_name": "가계부",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F0F0F0",
+  "theme_color": "#F0F0F0",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

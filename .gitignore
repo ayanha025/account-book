@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+
+# 실제 가계 자료는 올리지 않는다
+*.xlsx
+*.xls
+*.csv
+
+# 내부 문서. 이 컴퓨터에만 둔다
+CLAUDE.md

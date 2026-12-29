@@ -1,0 +1,303 @@
+/* 가계부 전용 색. 범용 디자인 시스템에는 더하지 않는다 */
+:root {
+  --book-primary: var(--ds-color-neutral-900);
+  --book-secondary: #ff5b2c;
+  --book-primary-on: var(--ds-color-common-white);
+  --book-secondary-on: var(--ds-color-common-white);
+  --book-empty-top: 22dvh;
+  --book-page: var(--ds-color-neutral-50);
+}
+
+/* 디자인 시스템 부품이 가계부 색을 쓰게 브랜드 자리만 바꾼다 */
+[data-brand='account-book'] {
+  --ds-color-brand-50: var(--ds-color-neutral-50);
+  --ds-color-brand-100: var(--ds-color-neutral-100);
+  --ds-color-brand-200: var(--ds-color-neutral-200);
+  --ds-color-brand-300: var(--ds-color-neutral-300);
+  --ds-color-brand-400: var(--ds-color-neutral-400);
+  --ds-color-brand-500: var(--ds-color-neutral-900);
+  --ds-color-brand-600: var(--ds-color-neutral-800);
+  --ds-color-brand-700: var(--ds-color-neutral-700);
+  --ds-color-brand-800: var(--ds-color-neutral-700);
+  --ds-color-brand-900: var(--ds-color-neutral-700);
+  --ds-color-bg-inverse: var(--ds-color-neutral-900);
+  --ds-color-fg-primary: var(--ds-color-neutral-900);
+  --ds-space-gutter: var(--ds-spacing-20);
+  --ds-font-family-base: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto,
+    "Apple SD Gothic Neo", sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--book-page);
+}
+
+/* 내역 화면은 흰 바탕 */
+html:has(.screen-white) {
+  --book-page: var(--ds-color-bg-base);
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-body3);
+  line-height: var(--ds-font-line-height-body3);
+  letter-spacing: var(--ds-font-letter-spacing-body3);
+  color: var(--ds-color-neutral-900);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+}
+
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* 시안의 버튼 · 제목 글자는 14. 입력칸은 16 보다 작으면 아이폰이 화면을 확대해서 16 을 그대로 쓴다 */
+.ds-button,
+.ds-top-navigation {
+  --ds-font-size-body1: var(--ds-font-size-body3);
+  --ds-font-size-body2: var(--ds-font-size-body3);
+  --ds-font-line-height-body1: var(--ds-font-line-height-body3);
+  --ds-font-line-height-body2: var(--ds-font-line-height-body3);
+}
+
+.ds-button[data-variant='tertiary'] {
+  --ds-color-bg-neutral-subtle: var(--ds-color-neutral-50);
+  --ds-color-bg-neutral-subtle-hover: var(--ds-color-neutral-100);
+  --ds-color-bg-neutral-subtle-pressed: var(--ds-color-neutral-200);
+}
+
+/* 비활성 버튼은 회색으로 바꾸지 않고 같은 색을 흐리게 한다 */
+.ds-button:disabled:not([data-loading]) {
+  opacity: 0.4;
+}
+
+.ds-button[data-variant='primary']:disabled:not([data-loading]) {
+  background-color: var(--book-primary);
+  color: var(--book-primary-on);
+}
+
+.ds-button[data-variant='tertiary']:disabled:not([data-loading]) {
+  background-color: var(--ds-color-neutral-50);
+  color: var(--ds-color-neutral-900);
+}
+
+.ds-top-navigation {
+  background-color: transparent;
+}
+
+.ask {
+  white-space: pre-line;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+}
+
+.screen-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-spacing-16);
+  padding: var(--ds-spacing-8) var(--ds-spacing-20) var(--ds-spacing-16);
+}
+
+.screen-foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--ds-spacing-12) var(--ds-spacing-20) calc(var(--ds-spacing-24) + env(safe-area-inset-bottom));
+  background-color: var(--book-page);
+}
+
+/* 빈 화면 안내는 가운데보다 조금 위(844 높이에서 289) */
+.screen-empty {
+  margin-top: var(--book-empty-top);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+
+/* 접힌 카테고리 카드 */
+.closed-card {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  border: 0;
+  border-radius: var(--ds-radius-16);
+  padding: var(--ds-spacing-12) var(--ds-spacing-20);
+  background-color: var(--ds-color-bg-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.closed-card__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: var(--ds-spacing-8);
+}
+
+.closed-card__name,
+.closed-card__amount {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.closed-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.closed-card__amount {
+  flex: none;
+}
+
+.closed-card__text {
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  color: var(--ds-color-neutral-600);
+}
+
+.closed-card > svg {
+  flex: none;
+  color: var(--ds-color-neutral-600);
+  width: 20px;
+  height: 20px;
+}
+
+.closed-card[data-tone='over'] .closed-card__amount {
+  color: var(--book-secondary);
+}
+
+.closed-card[data-tone='danger'] .closed-card__amount,
+.closed-card[data-tone='danger'] .closed-card__text,
+.closed-card__text[data-danger] {
+  color: var(--ds-color-red-600);
+}
+
+/* 창 안의 칸들 */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-16);
+}
+
+.name-row {
+  display: flex;
+  gap: var(--ds-spacing-12);
+}
+
+.carry-field {
+  display: flex;
+  gap: var(--ds-spacing-8);
+}
+
+.name-row > .ds-field,
+.carry-field > .ds-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.carry-field > .ds-button {
+  flex: none;
+  margin-top: calc(var(--ds-font-line-height-body3) + var(--ds-spacing-8));
+}
+
+.sheet-buttons {
+  display: flex;
+  gap: var(--ds-spacing-8);
+}
+
+.sheet-buttons > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 아이콘 모음은 버튼 아래, 글자판 자리에 화면 폭을 꽉 채워 열린다 */
+.sheet-picking .ds-bottom-sheet__footer {
+  flex-direction: column;
+  gap: var(--ds-spacing-24);
+  padding-bottom: 0;
+}
+
+.sheet-picking .ds-bottom-sheet__footer > * {
+  flex: none;
+}
+
+.sheet-picking .icon-grid {
+  margin-inline: calc(-1 * var(--ds-spacing-20));
+}
+
+.months {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.months__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  width: 100%;
+  min-height: var(--ds-size-52);
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.months__row[aria-current] .months__name {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.months__name {
+  flex: 1;
+}
+
+.months__spent {
+  font-size: var(--ds-font-size-caption1);
+  color: var(--ds-color-neutral-600);
+}
+
+.months__row:disabled {
+  color: var(--ds-color-neutral-600);
+  cursor: default;
+}
+
+.months__row > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.closed-card:focus-visible,
+.months__row:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: 2px;
+}
+
+/* 글자판이 열리면 창을 글자판 위로 올린다(useKeyboardInset) */
+[data-keyboard] .ds-bottom-sheet {
+  bottom: var(--book-keyboard);
+  max-height: calc(90dvh - var(--book-keyboard));
+  padding-bottom: 0;
+}

@@ -1,0 +1,47 @@
+/* 디자인 시스템의 달력을 시안 모양으로: < 달 이름 > · 칸 50 × 44 */
+.day-picker .ds-calendar {
+  gap: 0;
+}
+
+.day-picker .ds-calendar__header {
+  height: var(--ds-size-44);
+}
+
+.day-picker .ds-calendar__nav {
+  display: contents;
+}
+
+.day-picker .ds-calendar__nav > :first-child {
+  order: -1;
+}
+
+.day-picker .ds-calendar__title {
+  font-size: var(--ds-font-size-body3);
+  line-height: var(--ds-font-line-height-body3);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.day-picker[data-first] .ds-calendar__nav > :first-child,
+.day-picker[data-last] .ds-calendar__nav > :last-child {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.day-picker .ds-calendar__weekday {
+  height: var(--ds-size-32);
+  box-sizing: border-box;
+  color: var(--ds-color-neutral-600);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.day-picker .ds-calendar__cell {
+  padding: 0;
+}
+
+.day-picker .ds-calendar__day {
+  width: 100%;
+}
+
+.day-picker .ds-calendar__day[aria-current='date'] .ds-calendar__number {
+  text-decoration: none;
+}

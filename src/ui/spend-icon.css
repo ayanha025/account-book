@@ -1,0 +1,24 @@
+.spend-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-neutral-50);
+}
+
+.spend-icon[data-size='lg'] {
+  width: 36px;
+  height: 36px;
+}
+
+.spend-icon[data-tint='red'] { background-color: var(--ds-color-red-50); }
+.spend-icon[data-tint='orange'] { background-color: var(--ds-color-orange-50); }
+.spend-icon[data-tint='yellow'] { background-color: var(--ds-color-yellow-50); }
+.spend-icon[data-tint='green'] { background-color: var(--ds-color-green-50); }
+.spend-icon[data-tint='sky'] { background-color: var(--ds-color-sky-50); }
+.spend-icon[data-tint='blue'] { background-color: var(--ds-color-blue-50); }
+.spend-icon[data-tint='violet'] { background-color: var(--ds-color-violet-50); }
+.spend-icon[data-tint='pink'] { background-color: var(--ds-color-pink-50); }

@@ -1,0 +1,31 @@
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.keypad > button {
+  height: var(--ds-size-52);
+  border: 0;
+  border-radius: var(--ds-radius-12);
+  padding: 0;
+  background-color: transparent;
+  font-size: var(--ds-font-size-title2);
+  line-height: var(--ds-font-line-height-title2);
+  font-weight: var(--ds-font-weight-semibold);
+  cursor: pointer;
+  /* 빠르게 두 번 눌러도 화면이 확대되지 않게 */
+  touch-action: manipulation;
+}
+
+.keypad > button[data-word] {
+  font-size: var(--ds-font-size-body3);
+}
+
+.keypad > button:active {
+  background-color: var(--ds-color-neutral-50);
+}
+
+.keypad > button:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: -2px;
+}

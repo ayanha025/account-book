@@ -1,0 +1,99 @@
+.spend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-24);
+}
+
+.spend__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+
+.spend__choices > span {
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  color: var(--ds-color-neutral-600);
+}
+
+/* 화면 끝까지 옆으로 밀린다. 위아래 여백은 누르는 영역(44)과 초점 테두리가 잘리지 않게 둔 것 */
+.spend__choices > [role='group'] {
+  display: flex;
+  gap: var(--ds-spacing-6);
+  margin: calc(-1 * var(--ds-spacing-6)) calc(-1 * var(--ds-spacing-20));
+  overflow-x: auto;
+  padding: var(--ds-spacing-6) var(--ds-spacing-20);
+  scrollbar-width: none;
+}
+
+.spend__choices > [role='group']::-webkit-scrollbar {
+  display: none;
+}
+
+.spend__choices .ds-chip {
+  flex: none;
+}
+
+.spend__choices .ds-chip[data-state='on'] {
+  border-color: var(--book-primary);
+  background-color: var(--book-primary);
+  color: var(--book-primary-on);
+}
+
+.spend__choices[data-accent] .ds-chip[data-state='on'] {
+  border-color: var(--book-secondary);
+  background-color: var(--book-secondary);
+  color: var(--book-secondary-on);
+}
+
+.spend__amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-spacing-12);
+}
+
+.spend__amount > output {
+  font-size: var(--ds-font-size-display);
+  line-height: var(--ds-font-line-height-display);
+  letter-spacing: var(--ds-font-letter-spacing-display);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.spend__amount > output[data-empty] {
+  color: var(--ds-color-neutral-400);
+}
+
+.spend__day {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-spacing-6);
+  height: var(--ds-size-32);
+  border: 0;
+  border-radius: var(--ds-radius-12);
+  padding: 0 var(--ds-spacing-12);
+  background-color: var(--ds-color-neutral-50);
+  font-size: var(--ds-font-size-caption1);
+  line-height: var(--ds-font-line-height-caption1);
+  font-weight: var(--ds-font-weight-semibold);
+  cursor: pointer;
+}
+
+/* 보이는 높이는 32, 누르는 영역은 44 */
+.spend__day::after {
+  position: absolute;
+  inset: calc(-1 * var(--ds-spacing-6)) 0;
+  content: '';
+}
+
+.spend__day > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.spend__day:focus-visible {
+  outline: var(--ds-border-focus) solid var(--ds-color-line-brand);
+  outline-offset: 2px;
+}
