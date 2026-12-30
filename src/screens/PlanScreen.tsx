@@ -169,7 +169,7 @@ export function PlanScreen({ month, setGuard, onBack }: Props) {
 
   const editing = categorySheet.value?.category ?? null;
   return (
-    <main className="screen">
+    <main className="screen screen-plan">
       <TopNavigation title={`${monthName(month)} 돈 나누기`} titleAs="h1" leading={<IconButton icon={<ChevronLeft />} aria-label="뒤로" onClick={onBack} />} />
       <div className="screen-body plan">
         <div className="plan-total">

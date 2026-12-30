@@ -79,7 +79,7 @@ function Shell() {
 }
 
 export const App = ({ openStore, today }: { openStore: () => Promise<BookStore>; today?: Day }) => (
-  <ToastProvider offset={96}>
+  <ToastProvider offset={72}>
     <BookProvider openStore={openStore} today={today}>
       <Shell />
     </BookProvider>

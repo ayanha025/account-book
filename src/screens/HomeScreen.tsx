@@ -239,8 +239,8 @@ function HomeLoading({ month }: { month: Month }) {
   const row = (key: number): ReactNode => (
     <div className="loading-row" key={key}>
       <Skeleton shape="circle" width={32} height={32} />
-      <Skeleton width={48} height={16} />
-      <Skeleton width={80} height={16} />
+      <Skeleton width={40} height={16} />
+      <Skeleton width={64} height={16} />
     </div>
   );
   return (

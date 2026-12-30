@@ -200,6 +200,10 @@
   list-style: none;
 }
 
+.share + .records {
+  margin-top: var(--ds-spacing-24);
+}
+
 .record {
   display: flex;
   align-items: center;

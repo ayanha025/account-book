@@ -1,5 +1,17 @@
 .plan {
   gap: var(--ds-spacing-12);
+
+  /* 끝까지 내렸을 때 알림이 남은 생활비를 가리지 않게 비워 둔다 */
+  padding-bottom: var(--ds-spacing-64);
+}
+
+/* 내려도 제목 줄은 위에 남는다. 그림자는 아이폰 시계 자리를 덮는다 */
+.screen-plan > .ds-top-navigation {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 1;
+  box-shadow: 0 calc(-1 * env(safe-area-inset-top)) 0 var(--book-page);
+  background-color: var(--book-page);
 }
 
 .plan-total {
