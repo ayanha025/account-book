@@ -41,6 +41,9 @@
 }
 
 .spend__choices[data-accent] .ds-chip[data-state='on'] {
+  /* 누르는 동안에도 회색이 아니라 같은 주황의 진한 색 */
+  --ds-color-bg-selected-pressed: color-mix(in srgb, var(--book-secondary) 80%, var(--ds-color-neutral-900));
+
   border-color: var(--book-secondary);
   background-color: var(--book-secondary);
   color: var(--book-secondary-on);
