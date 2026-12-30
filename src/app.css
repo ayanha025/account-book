@@ -100,11 +100,6 @@ button {
   --ds-font-line-height-body2: var(--ds-font-line-height-body3);
 }
 
-/* 못 고치는 칸은 0원도 다른 금액과 같은 연한 회색 */
-.ds-field__control:disabled::placeholder {
-  color: var(--ds-color-fg-disabled);
-}
-
 .screen {
   display: flex;
   flex-direction: column;
