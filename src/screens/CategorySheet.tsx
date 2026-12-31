@@ -35,6 +35,7 @@ export function CategorySheet({ open, category, share, left, ending, nameError, 
   const trimmed = name.trim();
   const icon = picked ?? (trimmed ? iconFor(trimmed) : null);
   const error = trimmed ? nameError(trimmed) : undefined;
+  // 고칠 때 바뀐 게 없으면 저장하기는 닫기만 한다. 새로 추가할 때는 돈을 적어야 누를 수 있다
   const changed = category ? trimmed !== category.name || icon !== category.icon || amount !== share.amount || carry !== share.carry : amount > 0 || carry > 0;
   const closePicker = () => setPicking(false);
 
@@ -53,7 +54,7 @@ export function CategorySheet({ open, category, share, left, ending, nameError, 
                 {ending ? '계속 쓰기' : '지우기'}
               </Button>
             )}
-            <Button size="lg" disabled={!trimmed || !!error || !changed} onClick={() => onSave({ name: trimmed, icon: icon ?? '기타', amount, carry })}>
+            <Button size="lg" disabled={!trimmed || !!error || (!category && !changed)} onClick={() => (changed ? onSave({ name: trimmed, icon: icon ?? '기타', amount, carry }) : onClose())}>
               저장하기
             </Button>
           </div>

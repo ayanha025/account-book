@@ -57,8 +57,9 @@ export function RecordSheet({ open, expense, name, icon, first, last, onClose, o
           <Button
             size="lg"
             loading={saving}
-            disabled={!changed || !memo.trim() || amount <= 0}
+            disabled={!memo.trim() || amount <= 0}
             onClick={async () => {
+              if (!changed) return onClose(); // 바뀐 게 없으면 고쳤다고 알리지 않고 닫기만 한다
               setSaving(true);
               await onSave({ memo, amount, date });
               setSaving(false);

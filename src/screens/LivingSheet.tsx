@@ -10,7 +10,7 @@ export function LivingSheet({ open, carry, left, onClose, onSave }: { open: bool
       onOpenChange={(o) => !o && onClose()}
       title="생활비"
       footer={
-        <Button size="lg" fullWidth disabled={value === carry} onClick={() => onSave(value)}>
+        <Button size="lg" fullWidth onClick={() => (value === carry ? onClose() : onSave(value))}>
           저장하기
         </Button>
       }

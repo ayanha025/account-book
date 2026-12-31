@@ -25,8 +25,9 @@ export function ItemSheet({ open, item, nameError, onClose, onSave }: Props) {
             size="lg"
             fullWidth
             loading={saving}
-            disabled={!trimmed || !!error || (trimmed === item.name && icon === item.icon)}
+            disabled={!trimmed || !!error}
             onClick={async () => {
+              if (trimmed === item.name && icon === item.icon) return onClose(); // 바뀐 게 없으면 고쳤다고 알리지 않고 닫기만 한다
               setSaving(true);
               await onSave({ name: trimmed, icon });
               setSaving(false);

@@ -372,7 +372,6 @@ describe('내역', () => {
     const user = await start(book());
     await press(user, /^식비/);
     await press(user, /저녁.*11월 2일.*96,000원/);
-    expect(within(await sheet()).getByRole('button', { name: '저장하기' })).toBeDisabled();
     await type(user, '메모', '회식');
     await type(user, '금액', '50000');
     await user.click(within(await sheet()).getByRole('button', { name: /^날짜/ }));
@@ -430,6 +429,28 @@ describe('내역', () => {
     drag(300, 180);
     await user.click(screen.getByLabelText('저녁 지우기'));
     expect(await screen.findByRole('alertdialog', { name: '저녁 96,000원을 지울까요?' })).toBeInTheDocument();
+  });
+
+  it('바뀐 게 없어도 저장하기를 누를 수 있고, 고쳤다고 알리지 않고 닫힌다', async () => {
+    const user = await start(book());
+    const before = await store.read();
+    const saveAsIs = async () => {
+      await saveSheet(user);
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      expect(screen.queryByText(/고쳤어요/)).toBeNull();
+    };
+    await press(user, '11월 돈 나누기');
+    await press(user, /저금/);
+    await saveAsIs();
+    await press(user, /나머지는 생활비/);
+    await saveAsIs();
+    await press(user, '뒤로');
+    await press(user, /^식비/);
+    await press(user, /저녁.*11월 2일.*96,000원/);
+    await saveAsIs();
+    await press(user, '항목 고치기');
+    await saveAsIs();
+    expect(await store.read()).toEqual(before);
   });
 
   it('항목 이름을 고치고, 겹치는 이름은 막는다', async () => {
