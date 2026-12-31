@@ -30,7 +30,7 @@ button.icon-pick {
   border-radius: var(--ds-radius-full);
   background-color: var(--book-primary);
   color: var(--book-primary-on);
-  outline: var(--ds-border-width-1) solid var(--ds-color-bg-base);
+  outline: var(--ds-border-width-2) solid var(--ds-color-bg-base);
 }
 
 .icon-pick__plus > svg {
