@@ -123,14 +123,61 @@ const SEARCH = [...ICONS.filter((i) => !i.group), ...ICONS.filter((i) => i.group
 /** 시안에서 묶음 아이콘을 쓰기로 한 이름: 카페 = 종이컵, 저금 = 돼지 저금통 */
 const PREFER: Record<string, string> = { 카페: '커피', 저금: '적금' };
 
+/** 아이콘 모음에서 이름 뒤에 이어 보여 줄 것 5개. 여행 · 커피 · 기차비는 시안에 그려진 순서다 */
+const NEAR: Record<string, string[]> = {
+  식비: ['점심 · 저녁', '분식', '배달', '고기구이', '전골'],
+  분식: ['라면', '튀김', '토스트', '햄버거', '빵'],
+  배달: ['식비', '분식', '햄버거', '튀김', '라면'],
+  '편의점 · 마트': ['마트', '간식', '음료', '물 · 얼음', '라면'],
+  간식: ['음료', '아이스크림', '케이크', '빵', '붕어빵'],
+  '물 · 얼음': ['얼음', '음료', '커피', '편의점 · 마트', '간식'],
+  술값: ['맥주', '와인', '회식', '고기구이', '꼬치구이'],
+  커피: ['카페', '간식', '케이크', '음료', '빵'],
+  교통: ['교통카드', '택시', '따릉이', '기차비', '여행'],
+  기차비: ['교통', '교통카드', '여행', '비행기', '택시'],
+  여행: ['비행기', '숙박', '기차비', '교통', '택시'],
+  월세: ['공과금', '보증금', '자동이체', '전기', '가스'],
+  공과금: ['전기', '가스', '수도', '월세', '휴대폰'],
+  자동이체: ['공과금', '휴대폰', '월세', '보험', '구독료'],
+  휴대폰: ['자동이체', '공과금', '구독료', '보험', '전기'],
+  보험: ['자동이체', '병원', '적금', '휴대폰', '공과금'],
+  적금: ['저금', '굴비적금', '주택청약', '비상금', '주식'],
+  주식: ['적금', '비상금', '저금', '용돈', '주택청약'],
+  비상금: ['적금', '저금', '용돈', '주식', '보험'],
+  용돈: ['빌려준 돈', '비상금', '저금', '선물', '경조사비'],
+  생필품: ['휴지', '세제', '샴푸', '치약 · 칫솔', '청소'],
+  쇼핑: ['화장품', '인테리어', '책', '침대', '선물'],
+  놀기: ['영화', '보드게임', '전시회', '티켓', '데이트'],
+  데이트: ['영화', '전시회', '인생네컷', '식비', '커피'],
+  선물: ['생일', '꽃', '어버이날', '케이크', '경조사비'],
+  경조사비: ['결혼식', '선물', '꽃', '생일', '용돈'],
+  병원: ['약국', '치과', '안과', '보험', '운동'],
+  미용실: ['화장품', '샴푸', '쇼핑', '운동', '병원'],
+  운동: ['볼링', '따릉이', '병원', '물 · 얼음', '자기계발'],
+  자기계발: ['강의', '책', '디자인 툴', '구독료', '문구'],
+  서류: ['프린트', '회사', '세금 환급', '문구', '보증금'],
+  기타: ['세금 환급', '회사', '서류', '용돈', '쇼핑'],
+};
+/** 묶음보다 더 가까운 것이 있는 추가 아이콘 */
+const NEAR_LIKE: Record<string, string> = { 빵: '간식', 보증금: '월세', 문구: '자기계발', 책: '자기계발', 인생네컷: '데이트', '세금 환급': '서류', 회사: '서류' };
+
 function find(name: string): IconInfo | undefined {
   const text = name.trim();
   if (!text) return undefined;
   const exact = ICONS.find((i) => i.name === (PREFER[text] ?? text)) ?? SEARCH.find((i) => namesOf(i).includes(text));
   if (exact) return exact;
-  // 이름에 들어 있는 말 중 가장 긴 것. 한 글자는 엉뚱하게 맞는 일이 많아 뺀다(예: 책상의 '책')
-  let best: { icon: IconInfo; length: number } | undefined;
-  for (const icon of SEARCH) for (const word of namesOf(icon)) if (word.length > 1 && text.includes(word) && word.length > (best?.length ?? 0)) best = { icon, length: word.length };
+  // 이름에 들어 있는 말 중 가장 긴 것, 길이가 같으면 앞에 적은 것(카페 간식 = 커피). 기타는 다른 것이 없을 때만.
+  // 한 글자는 엉뚱하게 맞는 일이 많아 뺀다(예: 책상의 '책')
+  let best: { icon: IconInfo; score: number[] } | undefined;
+  for (const icon of SEARCH) {
+    for (const word of namesOf(icon)) {
+      const at = text.indexOf(word);
+      if (word.length < 2 || at < 0) continue;
+      const score = [icon.name === NONE || icon.group === NONE ? 0 : 1, word.length, -at];
+      const gap = best ? score.map((v, i) => v - best!.score[i]!).find((v) => v !== 0) ?? 0 : 1;
+      if (gap > 0) best = { icon, score };
+    }
+  }
   return best?.icon;
 }
 
@@ -142,8 +189,8 @@ export function sortedIcons(name: string): string[] {
   const all = ICONS.map((i) => i.name);
   const found = find(name);
   if (!found) return all;
-  const group = found.group ?? found.name;
-  const mates = ICONS.filter((i) => i.group === group || i.name === group).map((i) => i.name);
-  const first = [...new Set([found.name, ...mates])].slice(0, 6);
+  const near = NEAR[found.name] ?? NEAR[NEAR_LIKE[found.name] ?? found.group!]!;
+  const like = NEAR[found.name] ? [] : [NEAR_LIKE[found.name] ?? found.group!];
+  const first = [...new Set([found.name, ...like, ...near])].slice(0, 6);
   return [...first, ...all.filter((n) => !first.includes(n))];
 }
